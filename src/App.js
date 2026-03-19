@@ -43,7 +43,7 @@ function App() {
 
    const [edificios, setEdificios] = useState([]);
 
-   const urlBase = "https://pruebavideoappweb.000webhostapp.com/back-funciones/funciones.php?X=";
+   const URL_API = process.env.REACT_APP_API_URL;
 
    const handleClick = (array) => {
       setEstado({ idslist: array });
@@ -56,17 +56,24 @@ function App() {
       collapsed ? setAnchoPantalla('245px') : setAnchoPantalla('0px');
    }
 
+   const [errorApi, setErrorApi] = useState(null);
+
    const bajarTablas = async () => {
       setCargando(true);
-      await fetch(urlBase + "3")
-         .then(res => res.json())
-         .then((data) => {
-            console.log("Edificios", data)
-            setEdificios(data);
-         })
-         .catch((error) => console.log(error))
-
-      setCargando(false);
+      setErrorApi(null);
+      try {
+         const respuesta = await fetch(URL_API + "3");
+         if (!respuesta.ok) {
+            throw new Error("Error del servidor: " + respuesta.status);
+         }
+         const datos = await respuesta.json();
+         setEdificios(datos);
+      } catch (error) {
+         console.error("Error al obtener datos de edificios:", error);
+         setErrorApi("No se pudieron cargar los datos del campus. Intenta recargar la página.");
+      } finally {
+         setCargando(false);
+      }
    }
 
    let [acceso9, setAcceso9] = useState();
