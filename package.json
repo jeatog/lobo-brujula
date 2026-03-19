@@ -3,12 +3,10 @@
   "version": "1.0.0",
   "description": "Mapa interactivo del campus FCC BUAP con vista 2D y modelo 3D",
   "private": true,
+  "type": "module",
   "dependencies": {
     "@react-three/drei": "^9.34.4",
     "@react-three/fiber": "^8.8.10",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
     "bootstrap": "^5.2.2",
     "bootstrap-icons": "^1.10.2",
     "leaflet": "^1.9.3",
@@ -17,33 +15,16 @@
     "react-leaflet": "^4.1.0",
     "react-leaflet-google-layer": "^2.0.7",
     "react-pro-sidebar": "^1.0.0-alpha.7",
-    "react-scripts": "5.0.1",
     "reactstrap": "^9.1.5",
-    "three": "^0.145.0",
-    "web-vitals": "^2.1.4"
+    "three": "^0.145.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.0"
   }
 }

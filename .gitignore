@@ -3,6 +3,7 @@ node_modules/
 
 # Build
 /build
+/dist
 
 # Variables de entorno (no commitear secretos)
 .env
@@ -25,3 +26,8 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Claude Code
+.claude/
+.agents/
+skills-lock.json
