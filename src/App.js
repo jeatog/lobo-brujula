@@ -11,8 +11,6 @@ import Logo from './assets/logo.png';
 import { MapContainer, TileLayer, Popup, Marker } from 'react-leaflet'
 import datosEdificios from './data/edificios.json'
 
-/*Hola mundo */
-
 let idslist = [false, false, false, false, false, false, false, false, false, false,
    false, false, false, false, false, false, false, false, false, false,
    false, false, false, false, false, false, false, false, false, false,
@@ -3344,8 +3342,7 @@ function App() {
                      </SubMenu>
 
                      <SubMenu label="Salones" style={{ textAlign: 'center', fontSize: '1.3rem' }}>
-                        <MenuItem className='d-flex justify-content-center' style={{ height: 'auto' }}>
-                           <SubMenu label="CCO1" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
+                        <SubMenu label="CCO1" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
                               <Form className='mt-3' style={{ textAlign: 'center' }}>
                                  <FormGroup check inline>
                                     <Input type='checkbox' onChange={(event) => marcadorCCO1(event, 'Salón 1', 'Salón de Clases', 'CCO1 - Sótano', 'sal1')} />
@@ -3533,12 +3530,10 @@ function App() {
                                  </FormGroup>
                               </Form>
                            </SubMenu>
-                        </MenuItem>
                      </SubMenu>
 
                      <SubMenu label="Laboratorios" style={{ textAlign: 'center', fontSize: '1.3rem' }}>
-                        <MenuItem className='d-flex justify-content-center' style={{ height: 'auto' }}>
-                           <SubMenu label="CCO2" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
+                        <SubMenu label="CCO2" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
                               <Form className='mt-3' style={{ textAlign: 'center' }}>
                                  <FormGroup check inline>
                                     <Input type='checkbox' onChange={(event) => marcadorCCO2(event, 'Multimedia', 'Laboratorio', 'CCO2 - Primera Planta', 'lab1')} />
@@ -3702,12 +3697,10 @@ function App() {
                               </Form>
                               <hr />
                            </SubMenu>
-                        </MenuItem>
                      </SubMenu>
 
                      <SubMenu label="Cubículos" style={{ textAlign: 'center', fontSize: '1.3rem' }}>
-                        <MenuItem className='d-flex justify-content-center' style={{ height: 'auto' }}>
-                           <SubMenu label="CCO1" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
+                        <SubMenu label="CCO1" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
                               <Form className='mt-3' style={{ textAlign: 'center' }}>
                                  <FormGroup check inline>
                                     <Input type='checkbox' onChange={(event) => marcadorCCO1(event, '103', 'Cubículo', 'CCO1 - Planta Baja', 'cubo103')} />
@@ -4144,12 +4137,10 @@ function App() {
                                  </FormGroup>
                               </Form>
                            </SubMenu>
-                        </MenuItem>
                      </SubMenu>
 
                      <SubMenu label="Puntos de interés" style={{ textAlign: 'center', fontSize: '1.3rem' }}>
-                        <MenuItem className='d-flex justify-content-center' style={{ height: 'auto' }}>
-                           <SubMenu label="CCO1" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
+                        <SubMenu label="CCO1" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
                               <Form className='mt-3' style={{ textAlign: 'center' }}>
                                  <FormGroup check inline>
                                     <Input type='checkbox' onChange={(event) => marcadorCCO1(event, 'Unidad Médica FCC', 'Punto de Interés', 'CCO1 - Planta Baja', 'puntomed')} />
@@ -4252,7 +4243,6 @@ function App() {
                                  </FormGroup>
                               </Form>
                            </SubMenu>
-                        </MenuItem>
                      </SubMenu>
                   </Menu>
                </Sidebar>
