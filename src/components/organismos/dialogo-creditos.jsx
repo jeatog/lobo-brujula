@@ -32,11 +32,20 @@ export function DialogoCreditos() {
               Desarrollado por
             </p>
             <div className="space-y-1 text-sm text-texto-secundario">
-              <p>Eduardo Aguilar Torres</p>
-              <p>José Eduardo Alonso Tovar González</p>
-              <p>Jorge Abraham Medinilla Blanco</p>
-              <p>Diego Daniel Pérez Garduño</p>
-              <p>Fernando Sánchez Parra</p>
+              <p>Díaz Aguilar Raymundo</p>
+              <p>Frías Álvarez Juan Antonio</p>
+              <p>Jiménez Morales Angelina</p>
+              <p>Pérez González Luis Enrique</p>
+              <p>Toledo García Jesús Alejandro</p>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <p className="text-xs text-texto-muted font-medium uppercase tracking-wider">
+              Modernización
+            </p>
+            <div className="space-y-1 text-sm text-texto-secundario">
+              <p>Jesús Alejandro Toledo García</p>
+              <p>Claude Code</p>
             </div>
           </div>
           <p className="text-xs text-texto-muted">
