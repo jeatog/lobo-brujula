@@ -1,6 +1,7 @@
 {
-  "name": "prueba",
-  "version": "0.1.0",
+  "name": "lobo-brujula",
+  "version": "1.0.0",
+  "description": "Mapa interactivo del campus FCC BUAP con vista 2D y modelo 3D",
   "private": true,
   "dependencies": {
     "@react-three/drei": "^9.34.4",
