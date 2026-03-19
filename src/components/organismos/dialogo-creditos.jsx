@@ -1,5 +1,5 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Info } from 'lucide-react';
 
 /**
@@ -44,7 +44,7 @@ export function DialogoCreditos() {
               Modernización
             </p>
             <div className="space-y-1 text-sm text-texto-secundario">
-              <p>Jesús Alejandro Toledo García</p>
+              <p>Toledo García Jesús Alejandro</p>
               <p>Claude Code</p>
             </div>
           </div>
