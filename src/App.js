@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import './App.css';
@@ -9,6 +9,7 @@ import "bootstrap/dist/css/bootstrap.min.css"
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import Logo from './assets/logo.png';
 import { MapContainer, TileLayer, Popup, Marker } from 'react-leaflet'
+import datosEdificios from './data/edificios.json'
 
 /*Hola mundo */
 
@@ -33,7 +34,6 @@ function App() {
    document.body.style.backgroundImage = "radial-gradient(#86a9bf, #00395E)";
 
    const [anchoPantalla, setAnchoPantalla] = useState('245px');
-   const [cargando, setCargando] = useState();
    const [radio, setRadio] = useState(1);
 
    const [modal, setModal] = useState(false);
@@ -41,9 +41,7 @@ function App() {
 
    const [estado, setEstado] = useState({ idslist: idslist });
 
-   const [edificios, setEdificios] = useState([]);
-
-   const URL_API = process.env.REACT_APP_API_URL;
+   const [edificios] = useState(datosEdificios);
 
    const handleClick = (array) => {
       setEstado({ idslist: array });
@@ -54,26 +52,6 @@ function App() {
    const colapsar = () => {
       collapseSidebar();
       collapsed ? setAnchoPantalla('245px') : setAnchoPantalla('0px');
-   }
-
-   const [errorApi, setErrorApi] = useState(null);
-
-   const bajarTablas = async () => {
-      setCargando(true);
-      setErrorApi(null);
-      try {
-         const respuesta = await fetch(URL_API + "3");
-         if (!respuesta.ok) {
-            throw new Error("Error del servidor: " + respuesta.status);
-         }
-         const datos = await respuesta.json();
-         setEdificios(datos);
-      } catch (error) {
-         console.error("Error al obtener datos de edificios:", error);
-         setErrorApi("No se pudieron cargar los datos del campus. Intenta recargar la página.");
-      } finally {
-         setCargando(false);
-      }
    }
 
    let [acceso9, setAcceso9] = useState();
@@ -3284,20 +3262,6 @@ function App() {
       }
    }
 
-   useEffect(() => {
-      bajarTablas();
-   }, []);
-
-   if (cargando) {
-      return (
-         <div className="text-center my-50">
-            <p className="fs-3 fw-bolder user-select-none" style={{ color: 'white' }}>Obteniendo tablas...</p>
-            <div className="spinner-border m-5 text-white" role="status">
-               <span className="visually-hidden">Cargando...</span>
-            </div>
-         </div>
-      );
-   }
 
    const mapaEstatico = {
       zoomControl: false,
