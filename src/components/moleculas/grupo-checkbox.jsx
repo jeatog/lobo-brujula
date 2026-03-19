@@ -1,29 +1,37 @@
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
+import { Check } from 'lucide-react';
 
 /**
- * Grupo de checkboxes reutilizable para seleccionar marcadores.
- * Renderiza una fila de checkboxes con labels.
+ * Grupo de checkboxes neumorficos reutilizable para seleccionar marcadores.
  */
 export function GrupoCheckbox({ items, activos, onToggle }) {
   return (
-    <div className="flex flex-wrap gap-3 px-3 py-2">
-      {items.map((item) => (
-        <div key={item.id} className="flex items-center gap-1.5">
-          <Checkbox
-            id={item.id}
-            checked={activos.has(item.id)}
-            onCheckedChange={() => onToggle(item.id)}
-            className="border-texto-secundario data-[state=checked]:bg-buap-cyan data-[state=checked]:border-buap-cyan"
-          />
-          <Label
-            htmlFor={item.id}
-            className="text-xs text-texto-secundario cursor-pointer hover:text-texto-primario transition-colors"
+    <div className="flex flex-wrap gap-2.5 px-3 py-2">
+      {items.map((item) => {
+        const activo = activos.has(item.id);
+        return (
+          <button
+            key={item.id}
+            onClick={() => onToggle(item.id)}
+            className={`
+              flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium
+              transition-all duration-200 cursor-pointer
+              ${activo
+                ? 'neu-pressed text-buap-cyan'
+                : 'neu-hover text-texto-secundario hover:text-texto-primario'}
+            `}
           >
+            <div className={`
+              size-4 rounded-md flex items-center justify-center transition-all duration-200
+              ${activo
+                ? 'bg-buap-cyan text-buap-navy-dark shadow-[0_0_8px_rgba(0,181,226,0.3)]'
+                : 'neu-pressed'}
+            `}>
+              {activo && <Check className="size-3" strokeWidth={3} />}
+            </div>
             {item.nombre}
-          </Label>
-        </div>
-      ))}
+          </button>
+        );
+      })}
     </div>
   );
 }

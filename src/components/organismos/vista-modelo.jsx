@@ -7,18 +7,19 @@ import { Loader2 } from 'lucide-react';
 function IndicadorCarga() {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      <Loader2 className="size-8 text-buap-cyan animate-spin" />
+      <div className="neu-circle p-4">
+        <Loader2 className="size-6 text-buap-cyan animate-spin" />
+      </div>
     </div>
   );
 }
 
 /**
  * Vista del modelo 3D del campus.
- * Usa React Three Fiber para renderizar el modelo GLB.
  */
 export function VistaModelo({ listaIdsModelo }) {
   return (
-    <div className="relative w-full h-full rounded-2xl overflow-hidden sombra-neumorfica bg-gradient-to-br from-buap-navy-light to-buap-navy-dark">
+    <div className="relative w-full h-full neu-contenedor">
       <Suspense fallback={<IndicadorCarga />}>
         <Canvas
           camera={{ position: [5, 8, 12], fov: 45, near: 0.1, far: 1000 }}

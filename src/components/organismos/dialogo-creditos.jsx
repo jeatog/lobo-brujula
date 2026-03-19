@@ -9,15 +9,11 @@ export function DialogoCreditos() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="text-texto-muted hover:text-texto-primario hover:bg-superficie-clara/30"
-        >
+        <button className="neu-circle p-2 text-texto-muted hover:text-buap-cyan transition-colors cursor-pointer">
           <Info className="size-4" />
-        </Button>
+        </button>
       </DialogTrigger>
-      <DialogContent className="bg-buap-navy-dark border-white/10 sombra-neumorfica text-texto-primario max-w-md">
+      <DialogContent className="neu-raised border-0 text-texto-primario max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center font-display text-buap-cyan">
             Lobo Brújula

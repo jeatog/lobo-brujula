@@ -3,11 +3,10 @@ import { MarcadorPopup } from '@/components/moleculas/marcador-popup';
 
 /**
  * Vista del mapa 2D con MapLibre GL.
- * Renderiza los marcadores activos del campus FCC BUAP.
  */
 export function VistaMapa({ marcadoresActivos }) {
   return (
-    <div className="w-full h-full rounded-2xl overflow-hidden sombra-neumorfica">
+    <div className="w-full h-full neu-contenedor">
       <Map
         center={[-98.2048, 19.0050]}
         zoom={17}
@@ -22,12 +21,15 @@ export function VistaMapa({ marcadoresActivos }) {
           >
             <MarkerContent>
               <div className={`
-                size-4 rounded-full border-2 border-white shadow-lg
+                neu-circle p-0
+                size-5 flex items-center justify-center
                 transition-transform hover:scale-125
-                ${marcador.tipo === 'edificio' ? 'bg-buap-orange' :
-                  marcador.tipo === 'acceso' || marcador.tipo === 'exterior' ? 'bg-buap-cyan' :
-                  'bg-buap-cyan-light'}
-              `} />
+                ${marcador.tipo === 'edificio'
+                  ? '!bg-gradient-to-br !from-buap-orange !to-buap-orange-light !border-buap-orange/30'
+                  : '!bg-gradient-to-br !from-buap-cyan !to-buap-cyan-light !border-buap-cyan/30'}
+              `}>
+                <div className="size-2 rounded-full bg-white/80" />
+              </div>
             </MarkerContent>
             <MarkerPopup className="z-50">
               <MarcadorPopup marcador={marcador} />

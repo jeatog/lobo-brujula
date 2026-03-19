@@ -113,24 +113,133 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Neumorfismo utilidades */
-.sombra-neumorfica {
+/* === Neumorfismo multicapa (basado en kit_Neumorphism) === */
+
+/* Elevado (raised) - elemento "sale" de la superficie */
+.neu-raised {
+  background: linear-gradient(145deg, #004468, #003350);
+  border: 1px solid rgba(0, 181, 226, 0.06);
   box-shadow:
-    6px 6px 12px rgba(0, 26, 40, 0.6),
-    -6px -6px 12px rgba(0, 77, 122, 0.3);
+    6px 6px 16px rgba(0, 18, 30, 0.7),
+    -6px -6px 16px rgba(0, 77, 122, 0.25),
+    inset 1px 1px 2px rgba(0, 100, 150, 0.15),
+    inset -1px -1px 2px rgba(0, 15, 25, 0.2);
 }
 
-.sombra-neumorfica-inset {
+/* Hundido (pressed/inset) - elemento "entra" en la superficie */
+.neu-pressed {
+  background: linear-gradient(145deg, #002e45, #003d5e);
+  border: 1px solid rgba(0, 0, 0, 0.15);
   box-shadow:
-    inset 4px 4px 8px rgba(0, 26, 40, 0.6),
-    inset -4px -4px 8px rgba(0, 77, 122, 0.3);
+    inset 4px 4px 10px rgba(0, 15, 25, 0.7),
+    inset -4px -4px 10px rgba(0, 77, 122, 0.2),
+    inset 1px 1px 3px rgba(0, 10, 18, 0.5);
 }
 
-.sombra-neumorfica-suave {
+/* Plano con sombra suave - contenedores generales */
+.neu-flat {
+  background: #003B5C;
+  border: 1px solid rgba(0, 181, 226, 0.04);
   box-shadow:
-    4px 4px 8px rgba(0, 26, 40, 0.4),
-    -4px -4px 8px rgba(0, 77, 122, 0.2);
+    4px 4px 10px rgba(0, 18, 30, 0.5),
+    -4px -4px 10px rgba(0, 77, 122, 0.18);
 }
+
+/* Pill (capsula) - para tabs, toggles, barras */
+.neu-pill {
+  background: linear-gradient(145deg, #004468, #003350);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  box-shadow:
+    4px 4px 12px rgba(0, 18, 30, 0.6),
+    -4px -4px 12px rgba(0, 77, 122, 0.2),
+    inset 1px 1px 2px rgba(0, 90, 140, 0.12);
+}
+
+/* Pill hundida - tab/toggle inactivo dentro de un grupo */
+.neu-pill-inset {
+  background: linear-gradient(145deg, #002e45, #003a58);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 15, 25, 0.6),
+    inset -3px -3px 8px rgba(0, 77, 122, 0.15);
+}
+
+/* Pill activa - tab/toggle seleccionado con glow cyan */
+.neu-pill-active {
+  background: linear-gradient(145deg, #00c4f0, #009ec5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  box-shadow:
+    3px 3px 10px rgba(0, 18, 30, 0.5),
+    -3px -3px 10px rgba(0, 77, 122, 0.2),
+    0 0 20px rgba(0, 181, 226, 0.15),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.2);
+  color: #002A42;
+}
+
+/* Circulo elevado - para iconos, avatares, radio buttons */
+.neu-circle {
+  background: linear-gradient(145deg, #004468, #003350);
+  border: 2px solid rgba(0, 100, 150, 0.15);
+  border-radius: 9999px;
+  box-shadow:
+    4px 4px 10px rgba(0, 18, 30, 0.6),
+    -4px -4px 10px rgba(0, 77, 122, 0.2),
+    inset 1px 1px 2px rgba(0, 90, 140, 0.1);
+}
+
+/* Panel del sidebar */
+.neu-panel {
+  background: linear-gradient(180deg, #002e45 0%, #002A42 100%);
+  border-right: 1px solid rgba(0, 77, 122, 0.15);
+  box-shadow:
+    6px 0 20px rgba(0, 12, 20, 0.5),
+    inset -1px 0 3px rgba(0, 77, 122, 0.1);
+}
+
+/* Contenedor principal (mapa/modelo) */
+.neu-contenedor {
+  background: linear-gradient(145deg, #003d5e, #003350);
+  border: 1px solid rgba(0, 77, 122, 0.12);
+  border-radius: 1.25rem;
+  box-shadow:
+    8px 8px 20px rgba(0, 15, 25, 0.7),
+    -8px -8px 20px rgba(0, 77, 122, 0.2),
+    inset 1px 1px 2px rgba(0, 90, 140, 0.08);
+  overflow: hidden;
+}
+
+/* Hover sutil para elementos interactivos */
+.neu-hover {
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.neu-hover:hover {
+  box-shadow:
+    2px 2px 6px rgba(0, 18, 30, 0.4),
+    -2px -2px 6px rgba(0, 77, 122, 0.15);
+  background: rgba(0, 77, 122, 0.12);
+}
+
+/* Para bordes con gradiente (efecto de luz del kit) */
+.neu-borde-gradiente {
+  position: relative;
+}
+.neu-borde-gradiente::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(0, 181, 226, 0.12), rgba(0, 40, 60, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 
 @layer base {
   * {
